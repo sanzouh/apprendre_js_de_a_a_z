@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Password generator</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./index.js"></script>
+  </head>
+  <body>
+    <div class="app-container">
+      <div class="password-output-container">
+        <label for="password-output">Generated Password: </label>
+        <input type="text" id="password-output" value="" readonly />
+
+        <!--button id="copy-button">
+          <img src="./copy-icon.svg" alt="Copy to clipboard" />
+        </button-->
+
+        <button id="copyButton" aria-label="Copy password">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path
+              d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+            ></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="range-container">
+        <label for="display-password-length">Password Length: </label>
+        <input type="text" id="display-password-length" value="8" readonly />
+
+        <input
+          type="range"
+          id="password-length"
+          min="4"
+          max="32"
+          value="8"
+          oninput="document.getElementById('display-password-length').value = this.value"
+        />
+      </div>
+
+      <div class="checkbox-container">
+        <div class="lowercase-container">
+          <input type="checkbox" id="lowercase" checked />
+          <label for="lowercase">Include lowercase letters </label>
+        </div>
+
+        <div class="uppercase-container">
+          <input type="checkbox" id="uppercase" />
+          <label for="uppercase">Include uppercase letters </label>
+        </div>
+
+        <div class="numbers-container">
+          <input type="checkbox" id="numbers" />
+          <label for="numbers">Include numbers </label>
+        </div>
+
+        <div class="symbols-container">
+          <input type="checkbox" id="symbols" />
+          <label for="symbols">Include symbols </label>
+        </div>
+      </div>
+
+      <!--camelCase kebab-case snake_case-->
+      <button id="generateButton">Generate</button>
+      <!--input type="submit" value="Generate Password" /-->
+    </div>
+  </body>
+</html>

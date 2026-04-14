@@ -1,0 +1,14 @@
+{
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true,
+  "editor.formatOnPaste": true,
+  "cmake.configureOnOpen": true,
+  "git.openRepositoryInParentFolders": "never",
+  "workbench.colorTheme": "One Dark Pro Night Flat",
+  "liveServer.settings.donotShowInfoMsg": true,
+  "github.copilot.enable": {
+    "*": false,
+    "html": true
+  },
+  "editor.wordWrap": "on"
+}

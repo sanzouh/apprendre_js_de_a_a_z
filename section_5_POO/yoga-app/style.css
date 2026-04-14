@@ -1,0 +1,347 @@
+@import url("https://fonts.googleapis.com/css2?family=Alan+Sans:wght@300..900&family=Story+Script&display=swap");
+
+.story-script-regular {
+  font-family: "Story Script", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* === CONTENEUR GLOBAL === */
+body {
+  background-image: url("./assets/background-image.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  font-family: "Alan Sans", sans-serif;
+  color: #333;
+  margin: 0;
+  padding: 0;
+  transform: scale(0.85); /* réduction globale */
+  transform-origin: top center; /* centrage de la mise à l’échelle */
+}
+
+/* Pour éviter le scroll horizontal dû au scale */
+html,
+body {
+  overflow-x: hidden;
+}
+
+/* === APP CONTAINER === */
+.app {
+  max-width: 1200px; /* réduit par rapport à 1400px */
+  margin: 0 auto;
+  padding: 15px;
+  text-align: center;
+  /* background: rgba(255, 255, 255, 0.85); */
+  border-radius: 14px;
+  backdrop-filter: blur(6px);
+  max-height: calc(
+    100vh / 0.85
+  ); /* Ajuste à la hauteur de l’écran, compte tenu du scale */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* === TITRE === */
+h1 {
+  font-family: "Story Script", cursive;
+  font-size: 2rem; /* légèrement réduit */
+  margin-bottom: 20px; /* Réduit pour gagner de l’espace */
+  color: #444;
+}
+
+/* === ICÔNE DU TITRE (Paramétrage <i class="fas fa-undo"></i>) === */
+h1 i {
+  font-size: 0.6em; /* taille réduite, parfaitement proportionnée */
+  vertical-align: middle; /* alignement harmonieux avec le texte */
+  margin-left: 6px; /* espacement léger après le mot */
+  color: #4a90e2; /* bleu cohérent */
+  background: rgba(74, 144, 226, 0.1); /* fond subtil bleu clair */
+  border-radius: 5px; /* coins arrondis discrets */
+  padding: 3px 4px; /* ajustement du fond à la nouvelle taille */
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+h1 i:hover {
+  background: rgba(74, 144, 226, 0.2);
+  transform: scale(1.07) rotate(-12deg);
+  color: #357ab8;
+}
+
+/* === LISTE D’EXERCICES === */
+ul {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); /* Forcer 5 colonnes */
+  grid-template-rows: repeat(2, auto); /* Forcer 2 lignes */
+  gap: 18px;
+  list-style: none;
+  padding: 0;
+  margin: 0 auto;
+  max-width: 100%;
+  flex-grow: 1; /* Permet à la liste de s’adapter */
+}
+
+/* === CARTE D’UN EXERCICE === */
+.exercise-card {
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.1);
+  padding: 10px; /* Réduit pour compacter */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  max-width: 200px; /* plus compacte */
+}
+
+.exercise-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* === IMAGE === */
+.exercise-img {
+  width: 100%;
+  height: 140px; /* Réduit pour ajuster la hauteur */
+  object-fit: contain;
+  margin: 8px 0; /* Réduit pour compacter */
+}
+
+/* === INPUT DE TEMPS === */
+.input-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+
+.duration-input {
+  width: 55px;
+  padding: 6px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* === ICÔNES === */
+.icons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 6px; /* Réduit pour compacter */
+}
+
+.icons i {
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.icon-left {
+  color: #4caf50;
+}
+
+.icon-delete {
+  color: #e74c3c;
+}
+
+.icons i:hover {
+  transform: scale(1.1);
+  filter: brightness(1.2);
+}
+
+/* === BOUTON EN BAS === */
+.btn-container {
+  margin-top: 20px; /* Réduit pour ajuster */
+}
+
+.btn-container button {
+  background: #4a90e2;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 30px; /* Réduit légèrement */
+  font-size: 1.1rem; /* Réduit pour compacter */
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn-container button:hover {
+  background: #357ab8;
+  transform: scale(1.05);
+}
+
+/* === MODE ROUTINE === */
+.app.routine-view {
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* centre verticalement */
+  align-items: center; /* centre horizontalement */
+}
+
+.app.routine-view main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-grow: 1; /* prend tout l’espace disponible */
+}
+
+.app.routine-view .exercise-card {
+  max-width: 300px;
+  width: 80%;
+  text-align: center;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+.app.routine-view .exercise-card p {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #444;
+}
+
+.app.routine-view .exercise-img {
+  width: 100%;
+  height: 250px;
+  object-fit: contain;
+  margin: 20px 0;
+}
+
+/* === FINISH VIEW === */
+.finish-view {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: calc((var(--vh, 1vh) * 100) / 0.85);
+  text-align: center;
+}
+
+.finish-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.finish-img {
+  width: 120px;
+  height: auto;
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.finish-text {
+  font-size: 1.2rem;
+  color: #444;
+  font-weight: 500;
+}
+
+/* Boutons */
+.finish-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.primary-btn,
+.secondary-btn {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 25px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.primary-btn {
+  background: #4a90e2;
+  color: white;
+}
+
+.primary-btn:hover {
+  background: #357ab8;
+  transform: scale(1.05);
+}
+
+.secondary-btn {
+  background: #f1f1f1;
+  color: #333;
+}
+
+.secondary-btn:hover {
+  background: #ddd;
+  transform: scale(1.05);
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 900px) {
+  .app {
+    max-height: none; /* Supprime la contrainte de hauteur */
+    overflow-y: auto; /* Autorise le scroll vertical */
+  }
+
+  ul {
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(180px, 1fr)
+    ); /* Retour au comportement original */
+    grid-template-rows: none; /* Supprime la contrainte de 2 lignes */
+  }
+
+  .exercise-card {
+    max-width: 180px;
+  }
+
+  .exercise-img {
+    height: 130px; /* Ajusté pour plus de compacité */
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  .btn-container button {
+    font-size: 1rem;
+    padding: 8px 25px;
+  }
+}
+
+@media (max-width: 600px) {
+  .app {
+    max-height: none; /* Supprime la contrainte de hauteur */
+    overflow-y: auto; /* Autorise le scroll vertical */
+  }
+
+  ul {
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(150px, 1fr)
+    ); /* Retour au comportement original */
+  }
+
+  .exercise-card {
+    max-width: 150px;
+  }
+
+  .exercise-img {
+    height: 110px; /* Ajusté pour plus de compacité */
+  }
+
+  h1 {
+    font-size: 1.4rem;
+  }
+
+  .btn-container button {
+    font-size: 0.9rem;
+    padding: 8px 20px;
+  }
+}

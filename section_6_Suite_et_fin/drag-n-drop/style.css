@@ -1,0 +1,30 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+}
+[data-draggable="target"] {
+  border: 2px dashed #333;
+  border-radius: 4px;
+  background-color: rgb(240, 240, 240);
+  min-height: 300px;
+  width: 200px;
+  margin: 10px;
+  padding: 10px;
+  display: inline-block;
+  vertical-align: top;
+}
+[data-draggable="item"] {
+  background-color: coral;
+  border-radius: 4px;
+  margin: 5px;
+  padding: 5px;
+  cursor: grab;
+  list-style: none;
+  text-align: center;
+}
+[data-draggable="item"].dragging {
+  opacity: 0.9;
+}
+[data-draggable="target"].over {
+  background-color: #f0f0f0;
+}

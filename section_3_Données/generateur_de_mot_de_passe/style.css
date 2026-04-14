@@ -1,0 +1,156 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap");
+
+* {
+  font-family: Inter, sans-serif;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #8360c3; /* fallback for old browsers */
+  background: -webkit-linear-gradient(
+    to right,
+    #8360c3,
+    #2ebf91
+  ); /* Chrome 10-25, Safari 5.1-6 */
+  background: linear-gradient(
+    to right,
+    #8360c3,
+    #2ebf91
+  ); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+*/
+
+  color: #333;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+
+  min-width: 380px; /* TODO: Make this responsive */
+}
+
+.app-container {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 1rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  width: 90%;
+  max-width: 500px;
+}
+
+.password-output-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+.password-output-container label {
+  flex-basis: 39%;
+  font-weight: 600;
+}
+
+#password-output {
+  flex: 1;
+  padding: 0.8rem;
+  border: none;
+  border-bottom: 2px solid #eee;
+  border-radius: 0;
+  font-size: 1rem;
+  font-weight: bold;
+  text-align: center;
+  letter-spacing: 2px;
+  background: none;
+  outline: none;
+  transition: border-color 0.2s ease 0s;
+}
+#password-output:focus {
+  border-bottom-color: #667eea; /* effet couleur au focus */
+}
+
+#copyButton {
+  background: #f0f0f0;
+  border: 1px solid #ccc;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  padding: 6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #000;
+}
+#copyButton:hover {
+  background: #667eea;
+  color: #fff;
+  transform: scale(1.1);
+}
+#copyButton:active {
+  transform: scale(0.9);
+}
+
+.range-container {
+  margin-bottom: 1.5rem;
+}
+.range-container label {
+  font-weight: 600;
+}
+
+#password-length {
+  width: 100%;
+  margin-top: 0.5rem;
+  cursor: pointer;
+}
+#display-password-length {
+  width: 2.5rem; /* juste assez pour afficher le chiffre */
+  text-align: center;
+  font-weight: 600;
+  border: none;
+  background: none;
+  font-size: 1rem;
+  pointer-events: none; /* rendre l’input non interactif */
+}
+
+.checkbox-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+  margin: 1.5rem 0;
+}
+.checkbox-container div {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.checkbox-container label {
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+#generateButton {
+  width: 100%;
+  padding: 0.9rem;
+  border: none;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: #fff;
+  cursor: pointer;
+  background-color: #667eea;
+  transition: background 0.3s, transform 0.1s ease-in-out;
+}
+#generateButton:hover {
+  background-color: #5a67d8;
+  transform: scale(1.02);
+}
+
+@media (max-width: 480px) {
+  .app-container {
+    padding: 1.5rem;
+  }
+  .checkbox-container {
+    grid-template-columns: 1fr;
+  }
+  .password-output-container label {
+    display: none;
+  }
+}

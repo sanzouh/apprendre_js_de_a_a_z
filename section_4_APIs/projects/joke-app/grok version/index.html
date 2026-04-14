@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Joke App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .fade-in {
+        animation: fadeIn 0.5s ease-in-out;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-gradient-to-br from-gray-900 to-gray-800 min-h-screen flex items-center justify-center p-4"
+  >
+    <div
+      class="joke-container max-w-md w-full bg-white/90 backdrop-blur-md rounded-2xl shadow-2xl p-8 text-center"
+    >
+      <h1 class="text-3xl font-bold text-gray-800 mb-6 tracking-tight">
+        Random Joke Generator
+      </h1>
+      <button
+        id="jokeBtn"
+        class="bg-indigo-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-indigo-700 transition-colors duration-300 shadow-md"
+      >
+        Get a Random Joke
+      </button>
+      <p class="text-gray-500 mt-4 mb-6 italic">
+        Click the button to enjoy a new joke!
+      </p>
+      <div id="jokeDisplay" class="text-gray-700 text-lg leading-relaxed"></div>
+    </div>
+    <script>
+      const jokeDisplay = document.getElementById("jokeDisplay");
+      const jokeBtn = document.getElementById("jokeBtn");
+
+      jokeBtn.addEventListener("click", () => {
+        jokeDisplay.classList.remove("fade-in");
+        void jokeDisplay.offsetWidth; // Trigger reflow for animation
+        fetch("https://api.blablagues.net/?rub=blagues")
+          .then((res) => res.json())
+          .then((data) => {
+            let jokeQuestion = data.data.content.text_head;
+            let jokeResponse = () => {
+              if (data.data.content.text_hidden !== "")
+                return data.data.content.text_hidden;
+              else return data.data.content.text;
+            };
+            jokeDisplay.innerHTML = `
+              <p class="font-medium">${jokeQuestion}</p>
+              <p class="mt-2 text-gray-600">${jokeResponse()}</p>
+            `;
+            jokeDisplay.classList.add("fade-in");
+          })
+          .catch((err) => {
+            console.log(err);
+            jokeDisplay.innerHTML = `<p class="text-red-500">Oops! Something went wrong. Try again!</p>`;
+          });
+      });
+    </script>
+  </body>
+</html>

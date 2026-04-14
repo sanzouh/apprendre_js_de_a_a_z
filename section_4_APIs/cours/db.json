@@ -1,0 +1,21 @@
+{
+  "posts": [
+    {
+      "id": "1f4b",
+      "nom": "Rakoto",
+      "mdp": "rak1234"
+    },
+    {
+      "id": "d772",
+      "nom": "Kan Li",
+      "mdp": "yameteOnii"
+    }
+  ],
+  "users": [
+    {
+      "id": "3122",
+      "nom": "Love",
+      "mdp": "Hii00"
+    }
+  ]
+}

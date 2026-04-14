@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Copilot Version</title>
+  </head>
+  <body>
+    <h1>Drag & Drop</h1>
+    <p>Drag & Drop d'un élément dans une zone définie</p>
+    <div
+      id="dropZone"
+      style="
+        width: 400px;
+        height: 200px;
+        border: 2px dashed #333;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+      "
+    >
+      Drop Zone
+    </div>
+    <div
+      id="draggable"
+      draggable="true"
+      style="
+        width: 100px;
+        height: 100px;
+        background-color: coral;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: grab;
+      "
+    >
+      Drag Me
+    </div>
+
+    <script src="index.js"></script>
+  </body>
+</html>

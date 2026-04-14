@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./style.css" />
+    <title>Form Checker</title>
+  </head>
+  <body>
+    <form class="form-container">
+      <div class="pseudo-container">
+        <label for="pseudo">Pseudo</label>
+        <input type="text" id="pseudo" autocomplete="off" />
+        <span></span>
+      </div>
+
+      <div class="email-container">
+        <label for="email">Email</label>
+        <input type="email" id="email" autocomplete="off" />
+        <span>email invalide</span>
+      </div>
+
+      <div class="password-container">
+        <label for="password">Mot de passe</label>
+        <input type="password" id="password" autocomplete="off" />
+        <div id="progress-bar">
+          <div id="progress-bar-fill"></div>
+        </div>
+        <span></span>
+      </div>
+
+      <div class="confirm-container">
+        <label for="confirm-password">Confirmation Mot de passe</label>
+        <input type="password" id="confirm-password" autocomplete="off" />
+        <span></span>
+      </div>
+
+      <input type="submit" id="submit" value="Valider" />
+    </form>
+
+    <script src="./index.js"></script>
+  </body>
+</html>
